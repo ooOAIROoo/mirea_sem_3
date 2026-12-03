@@ -323,25 +323,23 @@ Table: Таблица 6 — Результаты ручного тестиров
 | 7 | Вставить новый символ `Z` | Узел добавлен, `validate` возвращает OK | Соответствует |
 | 8 | Пустое дерево, пункты 5 и 6 | Сумма 0; среднее не определено | Соответствует |
 
-## 4.4 Скриншоты работы программы
-
-Скриншоты сохраняются в каталоге `screenshots/`.
+## 4.4 Скриншоты работы программы7
 
 ::: {custom-style="Captioned Figure"}
 
-![](screenshots/01_demo_tree.png){width=15.5cm}
+![](<screenshots/image.png>){width=15.5cm}
 
 :::
 
 ::: {custom-style="Image Caption"}
-
+3
 Рисунок 1 — Запуск программы с демонстрационным набором, вывод дерева
 
 :::
 
 ::: {custom-style="Captioned Figure"}
 
-![](screenshots/02_traversals.png){width=15.5cm}
+![](<screenshots/image copy.png>){width=15.5cm}
 
 :::
 

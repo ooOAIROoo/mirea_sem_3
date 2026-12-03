@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/rbtree_tests.dir/link.d CMakeFiles/rbtree_tests.dir/tests/rbtree_tests.cpp.o -o rbtree_tests  librbtree_lib.a

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/pr3_part1.dir/link.d CMakeFiles/pr3_part1.dir/src/main.cpp.o -o pr3_part1  librbtree_lib.a

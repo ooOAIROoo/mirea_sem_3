@@ -1,0 +1,2 @@
+/usr/bin/ar qc librbtree_lib.a CMakeFiles/rbtree_lib.dir/src/rbtree.cpp.o
+/usr/bin/ranlib librbtree_lib.a

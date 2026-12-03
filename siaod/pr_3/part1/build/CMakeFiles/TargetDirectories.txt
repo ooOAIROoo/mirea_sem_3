@@ -1,0 +1,6 @@
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part1/build/CMakeFiles/rbtree_lib.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part1/build/CMakeFiles/pr3_part1.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part1/build/CMakeFiles/rbtree_tests.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part1/build/CMakeFiles/test.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part1/build/CMakeFiles/edit_cache.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part1/build/CMakeFiles/rebuild_cache.dir
