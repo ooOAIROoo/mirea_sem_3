@@ -351,7 +351,7 @@ Table: Таблица 6 — Результаты ручного тестиров
 
 ::: {custom-style="Captioned Figure"}
 
-![](screenshots/03_sum_avg.png){width=15.5cm}
+![](<screenshots/image copy 2.png>){width=15.5cm}
 
 :::
 
@@ -363,7 +363,7 @@ Table: Таблица 6 — Результаты ручного тестиров
 
 ::: {custom-style="Captioned Figure"}
 
-![](screenshots/04_insert_validate.png){width=15.5cm}
+![](<screenshots/image copy 3.png>){width=15.5cm}
 
 :::
 

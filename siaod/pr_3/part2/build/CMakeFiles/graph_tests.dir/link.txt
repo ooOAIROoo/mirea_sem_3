@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/graph_tests.dir/link.d CMakeFiles/graph_tests.dir/tests/graph_tests.cpp.o -o graph_tests  libgraph_lib.a

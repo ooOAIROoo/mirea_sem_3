@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/pr3_part2.dir/link.d CMakeFiles/pr3_part2.dir/src/main.cpp.o -o pr3_part2  libgraph_lib.a

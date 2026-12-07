@@ -1,0 +1,6 @@
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part2/build/CMakeFiles/graph_lib.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part2/build/CMakeFiles/pr3_part2.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part2/build/CMakeFiles/graph_tests.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part2/build/CMakeFiles/test.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part2/build/CMakeFiles/edit_cache.dir
+/home/ooairoo/docs/repos/mirea-sem-3/siaod/pr_3/part2/build/CMakeFiles/rebuild_cache.dir
