@@ -1,6 +1,13 @@
 ---
+title: "Практическая работа № 8.1 — Алгоритмы кодирования и сжатия данных"
+subtitle: "Дисциплина «Структуры и алгоритмы обработки данных», вариант 3"
+author: "Бондарев Г. Р."
+date: "2026"
 lang: ru-RU
+toc: true
 toc-title: СОДЕРЖАНИЕ
+number-sections: true
+reference-doc: gost-reference.docx
 ---
 
 ::: {custom-style="StructuralHeading"}
@@ -33,7 +40,7 @@ LZ77 использует скользящее окно и кодирует на
 
 Создана программа C++17, реализующая кодирование Шеннона—Фано, Хаффмана, LZ77 и LZ78, декодирование и проверки восстановления. Для LZ77 применено окно 8 байт и тройка `(offset,length,next)`; для LZ78 — словарь ранее созданных фраз и пара `(index,next)`. Режим `--file <путь>` обрабатывает файл как последовательность байтов, `--huffman-name "ФИО"` строит индивидуальный код Хаффмана, `--variant-tasks` показывает разбор словарных вариантов, `--self-test` запускает проверки round-trip.
 
-Файлы: `part1/main.cpp` — реализации кодеров и декодеров; `part1/CMakeLists.txt` — сборка и тест round-trip.
+Файлы реализации находятся в текущем каталоге: `main.cpp` содержит алгоритмы и консольный интерфейс, `CMakeLists.txt` задаёт сборку и тестирование.
 
 # 3 Алгоритм и реализация
 
@@ -43,17 +50,6 @@ LZ77 использует скользящее окно и кодирует на
 
 # 4 Результаты и тестирование
 
-Сборка и запуск:
-
-```bash
-cmake -S part1 -B part1/build
-cmake --build part1/build
-ctest --test-dir part1/build --output-on-failure
-./part1/build/pr4_compression
-./part1/build/pr4_compression --huffman-name "Бондарев Георгий Романович"
-./part1/build/pr4_compression --file part1/main.cpp
-```
-
 Самопроверка `--self-test` проверяет точное совпадение исходных и декодированных данных для Шеннона—Фано, Хаффмана, LZ77 и LZ78 на строках задания. В CTest зарегистрирован этот режим. Односимвольный алфавит получает код `0`; пустая строка кодируется пустым потоком. Для пользовательского файла выводятся длина в битах и теоретическая экономия относительно 8 бит на байт.
 
 ::: {custom-style="ListingCaption"}
@@ -61,11 +57,11 @@ ctest --test-dir part1/build --output-on-failure
 :::
 
 ```bash
-cmake -S part1 -B part1/build
-cmake --build part1/build
-ctest --test-dir part1/build --output-on-failure
-./part1/build/pr4_compression --self-test
-./part1/build/pr4_compression --variant-tasks
+cmake -S siaod/pr_4/part1 -B siaod/pr_4/part1/build
+cmake --build siaod/pr_4/part1/build
+ctest --test-dir siaod/pr_4/part1/build --output-on-failure
+siaod/pr_4/part1/build/pr4_compression --self-test
+siaod/pr_4/part1/build/pr4_compression --variant-tasks
 ```
 
 Фраза Шеннона—Фано варианта 3 занимает 131 байт UTF-8. В собранной программе её кодовая длина составляет 503 бита, то есть теоретическая экономия относительно 1048 исходных бит равна 52,00%. Для Хаффмана результат — 498 бит и экономия 52,48%. Для строки «Бондарев Георгий Романович» (50 байт UTF-8) код Хаффмана занимает 165 бит вместо 400; пробелы являются отдельными байтами исходного UTF-8.
@@ -81,7 +77,7 @@ printf 'Эне-бене, рики-таки, Буль-буль-буль, Кара
 wc -c /tmp/pr4_variant.txt
 gzip -c /tmp/pr4_variant.txt > /tmp/pr4_variant.txt.gz
 wc -c /tmp/pr4_variant.txt.gz
-./part1/build/pr4_compression --file /tmp/pr4_variant.txt
+siaod/pr_4/part1/build/pr4_compression --file /tmp/pr4_variant.txt
 ```
 
 Сравнение показывает, что фактический архив содержит накладные данные и для короткого сообщения может оказаться лишь немного меньше исходного, даже если собственно префиксный код требует значительно меньше бит.
