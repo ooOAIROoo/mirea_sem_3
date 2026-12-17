@@ -56,7 +56,7 @@ static std::vector<Lz78Token> lz78Encode(const std::string& s){
  return out;
 }
 static std::string lz78Decode(const std::vector<Lz78Token>& tokens){std::vector<std::string> dict(1);std::string out;for(auto t:tokens){if(t.index>=dict.size())throw std::runtime_error("Некорректный индекс LZ78");std::string phrase=dict[t.index];if(t.hasNext)phrase+=(char)t.next;out+=phrase;if(t.hasNext)dict.push_back(phrase);}return out;}
-static std::string showByte(unsigned char c){if(c>=32&&c<127)return std::string(1,(char)c);char b[5];std::snprintf(b,sizeof b,"%02X",(unsigned)c);return std::string("\\x")+b;}
+static std::string showByte(unsigned char c){if(c==' ')return "<пробел>";if(c>=32&&c<127)return std::string(1,(char)c);char b[5];std::snprintf(b,sizeof b,"%02X",(unsigned)c);return std::string("\\x")+b;}
 static void showLz77(const std::string&s){auto t=lz77Encode(s);std::cout<<"LZ77 (окно 8), токены (offset,length,next): ";for(auto x:t)std::cout<<"("<<x.offset<<","<<x.length<<","<<(x.hasNext?showByte(x.next):"EOF")<<") ";std::cout<<"\nВосстановление: "<<(lz77Decode(t)==s?"OK":"FAIL")<<"\n";}
 static void showLz78(const std::string&s){auto t=lz78Encode(s);std::cout<<"LZ78, токены (index,next): ";for(auto x:t)std::cout<<"("<<x.index<<","<<(x.hasNext?showByte(x.next):"EOF")<<") ";std::cout<<"\nВосстановление: "<<(lz78Decode(t)==s?"OK":"FAIL")<<"\n";}
 static void show(const char* name,const std::string& s,const Codes& c){auto bits=encode(s,c);auto restored=decode(bits,c);std::cout<<name<<": символов="<<s.size()<<", исходно="<<s.size()*8<<" бит, код="<<bits.size()<<" бит, сжатие="<<(s.empty()?0.0:100.0*(1.0-(double)bits.size()/(s.size()*8)))<<"%, round-trip="<<(restored==s?"OK":"FAIL")<<"\n";}

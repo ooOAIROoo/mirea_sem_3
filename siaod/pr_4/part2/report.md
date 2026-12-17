@@ -1,6 +1,13 @@
 ---
+title: "Практическая работа № 8.2 — Реализация алгоритмов на основе сокращения числа переборов"
+subtitle: "Дисциплина «Структуры и алгоритмы обработки данных», вариант 3"
+author: "Бондарев Г. Р."
+date: "2026"
 lang: ru-RU
+toc: true
 toc-title: СОДЕРЖАНИЕ
+number-sections: true
+reference-doc: gost-reference.docx
 ---
 
 ::: {custom-style="StructuralHeading"}
@@ -32,16 +39,16 @@ toc-title: СОДЕРЖАНИЕ
 
 # 3 Реализация
 
-`part2/main.cpp` содержит функцию `solve`, таблицу динамики, восстановление подпоследовательности и эталонный перебор `brute`. В командной строке можно передать строку; по умолчанию проверяется `BBABCBCAB`. Для входа размера `n` число заполненных динамических состояний равно `n(n+1)/2`.
+Файл `main.cpp` содержит функцию `solve`, таблицу динамики, восстановление подпоследовательности и эталонный перебор `brute`. В командной строке можно передать строку; по умолчанию проверяется `BBABCBCAB`. Для входа размера `n` число заполненных динамических состояний равно `n(n+1)/2`.
 
 Сборка и проверка:
 
 ```bash
-cmake -S part2 -B part2/build
-cmake --build part2/build
-ctest --test-dir part2/build --output-on-failure
-./part2/build/pr4_lps --self-test
-./part2/build/pr4_lps BBABCBCAB
+cmake -S siaod/pr_4/part2 -B siaod/pr_4/part2/build
+cmake --build siaod/pr_4/part2/build
+ctest --test-dir siaod/pr_4/part2/build --output-on-failure
+siaod/pr_4/part2/build/pr4_lps --self-test
+siaod/pr_4/part2/build/pr4_lps BBABCBCAB
 ```
 
 # 4 Результаты тестирования
