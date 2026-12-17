@@ -1,5 +1,7 @@
 #include <algorithm>
+#include <chrono>
 #include <cstdint>
+#include <iomanip>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -65,6 +67,46 @@ static std::uint64_t brute(const std::string& s) {
     return best;
 }
 
+static volatile std::uint64_t benchmarkSink = 0;
+
+template <typename Function>
+static double averageMicroseconds(Function function, std::size_t repetitions) {
+    const auto start = std::chrono::steady_clock::now();
+    for (std::size_t i = 0; i < repetitions; ++i) {
+        benchmarkSink = benchmarkSink + function();
+    }
+    const auto finish = std::chrono::steady_clock::now();
+    const double totalMicroseconds =
+        std::chrono::duration<double, std::micro>(finish - start).count();
+    return totalMicroseconds / repetitions;
+}
+
+static void printTimingComparison(const std::string& s) {
+    constexpr std::size_t dpRepetitions = 5000;
+    constexpr std::size_t bruteRepetitions = 200;
+
+    const double dpTime = averageMicroseconds(
+        [&s] { return static_cast<std::uint64_t>(solve(s).length); },
+        dpRepetitions);
+    std::cout << std::fixed << std::setprecision(3)
+              << "Среднее время динамического программирования: "
+              << dpTime << " мкс (" << dpRepetitions << " запусков)\n";
+
+    if (s.size() <= 12) {
+        const double bruteTime = averageMicroseconds(
+            [&s] { return brute(s); }, bruteRepetitions);
+        std::cout << "Среднее время полного перебора: "
+                  << bruteTime << " мкс (" << bruteRepetitions << " запусков)\n";
+        if (dpTime > 0.0) {
+            std::cout << "Ускорение ДП относительно перебора: "
+                      << bruteTime / dpTime << " раз\n";
+        }
+    } else {
+        std::cout << "Полный перебор по времени не запускается для n > 12: "
+                  << "число подпоследовательностей растёт как 2^n.\n";
+    }
+}
+
 int main(int argc, char** argv) {
     if (argc >= 2 && std::string(argv[1]) == "--self-test") {
         const std::vector<std::string> cases = {
@@ -103,4 +145,5 @@ int main(int argc, char** argv) {
                   << (brute(s) == static_cast<std::uint64_t>(result.length)
                           ? "пройдена" : "ОШИБКА") << '\n';
     }
+    printTimingComparison(s);
 }

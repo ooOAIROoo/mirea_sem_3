@@ -12,7 +12,7 @@ cmake -S siaod/pr_4/part1 -B siaod/pr_4/part1/build
 cmake --build siaod/pr_4/part1/build
 ctest --test-dir siaod/pr_4/part1/build --output-on-failure
 
-cmake -S siaod/pr_4/part2 -B siaod/pr_4/part2/build
+cmake -S siaod/pr_4/part2 -B siaod/pr_4/part2/build -DCMAKE_BUILD_TYPE=Release
 cmake --build siaod/pr_4/part2/build
 ctest --test-dir siaod/pr_4/part2/build --output-on-failure
 ```

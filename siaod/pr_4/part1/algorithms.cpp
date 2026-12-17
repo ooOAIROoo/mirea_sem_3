@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <map>
 #include <queue>
 #include <sstream>
@@ -339,6 +340,61 @@ std::string decodeUnicode(const std::string& bits, const UnicodeCodeTable& codes
     return decoded;
 }
 
+struct DisplayTreeNode {
+    int child[2] = {-1, -1};
+    UnicodeSymbol symbol = 0;
+    std::size_t frequency = 0;
+    bool isLeaf = false;
+};
+
+void printTreeBranches(const std::vector<DisplayTreeNode>& tree, int nodeIndex,
+                       const std::string& prefix) {
+    std::vector<int> branches;
+    for (int bit = 0; bit <= 1; ++bit) {
+        if (tree[nodeIndex].child[bit] != -1) branches.push_back(bit);
+    }
+    for (std::size_t i = 0; i < branches.size(); ++i) {
+        const int bit = branches[i];
+        const int childIndex = tree[nodeIndex].child[bit];
+        const bool isLast = i + 1 == branches.size();
+        const auto& child = tree[childIndex];
+        std::cout << prefix << (isLast ? "└── " : "├── ") << bit
+                  << " (частота " << child.frequency << ')';
+        if (child.isLeaf) {
+            const std::string symbol = child.symbol == ' '
+                ? "<пробел>"
+                : encodeUtf8Symbol(child.symbol);
+            std::cout << " → «" << symbol << "»";
+        }
+        std::cout << '\n';
+        printTreeBranches(tree, childIndex, prefix + (isLast ? "    " : "│   "));
+    }
+}
+
+void printUnicodeCodeTree(const UnicodeCodeTable& codes,
+                          const std::map<UnicodeSymbol, std::size_t>& frequencies) {
+    std::vector<DisplayTreeNode> tree(1);
+    for (const auto& [symbol, code] : codes) {
+        int nodeIndex = 0;
+        tree[nodeIndex].frequency += frequencies.at(symbol);
+        for (char bit : code) {
+            const int branch = bit - '0';
+            if (tree[nodeIndex].child[branch] == -1) {
+                tree[nodeIndex].child[branch] = static_cast<int>(tree.size());
+                tree.emplace_back();
+            }
+            nodeIndex = tree[nodeIndex].child[branch];
+            tree[nodeIndex].frequency += frequencies.at(symbol);
+        }
+        tree[nodeIndex].symbol = symbol;
+        tree[nodeIndex].isLeaf = true;
+    }
+
+    std::cout << "\nДерево префиксного кода (ветви помечены 0/1):\n"
+              << "корень (частота " << tree[0].frequency << ")\n";
+    printTreeBranches(tree, 0, "");
+}
+
 void runUnicodePrefixEncoding(const std::string& text, const std::string& algorithmName,
                               const UnicodeCodeTable& codes) {
     const auto symbols = decodeUtf8(text);
@@ -356,6 +412,9 @@ void runUnicodePrefixEncoding(const std::string& text, const std::string& algori
         std::cout << encodeUtf8Symbol(symbol) << '\t' << frequency << '\t'
                   << static_cast<double>(frequency) / symbols.size() << '\t'
                   << codes.at(symbol) << '\n';
+    }
+    if (algorithmName == "Хаффман") {
+        printUnicodeCodeTree(codes, frequencies);
     }
 
     const std::string bits = encodeUnicode(text, codes);
@@ -610,6 +669,15 @@ bool runSelfTests() {
         kShannonFanoText) {
         return false;
     }
+    const std::string customText = "Проверка своей строки 123";
+    const auto customShannonCodes = makeUnicodeShannonFanoCodes(customText);
+    const auto customHuffmanCodes = makeUnicodeHuffmanCodes(customText);
+    if (decodeUnicode(encodeUnicode(customText, customShannonCodes), customShannonCodes) !=
+            customText ||
+        decodeUnicode(encodeUnicode(customText, customHuffmanCodes), customHuffmanCodes) !=
+            customText) {
+        return false;
+    }
     if (decodeUnicode(encodeUnicode(kStudentName, huffmanCodes), huffmanCodes) !=
         kStudentName) {
         return false;
@@ -628,6 +696,30 @@ bool runSelfTests() {
     return true;
 }
 
+void runCustomTextEncoding() {
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::string text;
+    std::cout << "Введите строку для кодирования: ";
+    std::getline(std::cin, text);
+    if (text.empty()) {
+        std::cout << "Строка пустая — кодировать нечего.\n";
+        return;
+    }
+
+    int method = 0;
+    std::cout << "Выберите метод: 1 — Шеннон—Фано, 2 — Хаффман: ";
+    if (!(std::cin >> method) || (method != 1 && method != 2)) {
+        std::cout << "Нужно выбрать 1 или 2.\n";
+        std::cin.clear();
+        return;
+    }
+    if (method == 1) {
+        runUnicodePrefixEncoding(text, "Шеннон—Фано", makeUnicodeShannonFanoCodes(text));
+    } else {
+        runUnicodePrefixEncoding(text, "Хаффман", makeUnicodeHuffmanCodes(text));
+    }
+}
+
 void showMenu() {
     std::cout << "\n=== Практическая работа 8.1, вариант 3 ===\n"
               << "1. Кодирование фразы варианта 3 методом Шеннона—Фано\n"
@@ -635,6 +727,7 @@ void showMenu() {
               << "3. Сжатие варианта 3 методом LZ77\n"
               << "4. Сжатие варианта 3 методом LZ78\n"
               << "5. Запустить самопроверку\n"
+              << "6. Ввести собственную строку для кодирования\n"
               << "0. Выход\n"
               << "Выберите действие: ";
 }
@@ -666,10 +759,13 @@ int runInteractiveMenu() {
             std::cout << (runSelfTests() ? "Все проверки пройдены\n"
                                          : "Проверка завершилась ошибкой\n");
             break;
+        case 6:
+            runCustomTextEncoding();
+            break;
         case 0:
             return 0;
         default:
-            std::cout << "Нет такого пункта меню. Выберите значение от 0 до 5.\n";
+            std::cout << "Нет такого пункта меню. Выберите значение от 0 до 6.\n";
             break;
         }
     }
